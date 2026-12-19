@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Grade submission</h2>
+<p>The score update and the comment are saved in one transaction. If one of them fails, both are rolled back.</p>
+<form method="post">
+  <label>Submission
+    <select name="submission">
+      {% for s in submissions %}<option value="{{ s.assignment_id }}-{{ s.submission_no }}">{{ s.title }} / no {{ s.submission_no }} / {{ s.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Teacher
+    <select name="teacher_id">
+      {% for t in teachers %}<option value="{{ t.user_id }}">{{ t.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Score <input name="score" size="5" required></label>
+  <label>Feedback <input name="feedback" size="50"></label>
+  <label>Comment <input name="comment" size="50"></label>
+  <p><button>Save grade</button></p>
+</form>
+
+<h3>SE2230 submissions</h3>
+<table>
+  <tr><th>Assignment id</th><th>Sub. no</th><th>Assignment</th><th>Student</th><th>Score</th><th>Max</th></tr>
+  {% for s in submissions %}
+  <tr><td>{{ s.assignment_id }}</td><td>{{ s.submission_no }}</td><td>{{ s.title }}</td>
+      <td>{{ s.name }}</td><td>{{ s.score if s.score is not none else '-' }}</td><td>{{ s.max_points }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

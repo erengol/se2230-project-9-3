@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course Management - 9.3</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 30px; }
+  nav a { margin-right: 15px; }
+  table { border-collapse: collapse; margin-top: 15px; }
+  th, td { border: 1px solid #999; padding: 4px 8px; }
+  th { background: #eee; }
+  .msg { padding: 8px; background: #ffd; border: 1px solid #cc9; margin: 10px 0; }
+  label { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/">Home</a>
+  <a href="/grades">Grades</a>
+  <a href="/polls">Poll results</a>
+  <a href="/submit">Submit assignment</a>
+  <a href="/grade">Grade submission</a>
+  <a href="/comments">Comments</a>
+</nav>
+<hr>
+{% if message %}<p class="msg">{{ message }}</p>{% endif %}
+{% block content %}{% endblock %}
+</body>
+</html>

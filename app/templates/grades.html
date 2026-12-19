@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Grades</h2>
+<form method="get">
+  Student no: <input name="student_no" value="{{ student_no }}">
+  <button>Search</button> <a href="/grades">Show all</a>
+</form>
+<p>{{ rows|length }} rows</p>
+<table>
+  <tr><th>Student no</th><th>Name</th><th>Course</th><th>Assignment</th><th>Sub. no</th><th>Score</th><th>Feedback</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.student_no }}</td><td>{{ r.student_name }}</td><td>{{ r.course_code }}</td>
+      <td>{{ r.assignment }}</td><td>{{ r.submission_no }}</td><td>{{ r.score }}</td><td>{{ r.feedback }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

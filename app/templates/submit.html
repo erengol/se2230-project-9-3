@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Submit assignment</h2>
+<form method="post">
+  <label>Assignment
+    <select name="assignment_id">
+      {% for a in assignments %}<option value="{{ a.assignment_id }}">{{ a.assignment_id }} - {{ a.code }} - {{ a.title }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Student
+    <select name="student_id">
+      {% for s in students %}<option value="{{ s.user_id }}">{{ s.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>File name <input name="file_name" required></label>
+  <p><button>Submit</button></p>
+</form>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Poll results</h2>
+<table>
+  <tr><th>Poll</th><th>Question</th><th>Option</th><th>Votes</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.poll_id }}</td><td>{{ r.question }}</td><td>{{ r.option_text }}</td><td>{{ r.votes }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
